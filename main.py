@@ -65,3 +65,12 @@ plt.xlabel("Frequency Bin")
 plt.ylabel("Magnitude")
 plt.savefig("fft.png", dpi=300, bbox_inches="tight")
 plt.close()
+
+# one third of the sample
+samples = samples[20000:len(samples)//3]
+plt.specgram(samples, Fs=44100)
+plt.xlabel("Time (s)")
+plt.ylabel("Frequency (Hz)")
+plt.colorbar(label="Intensity")
+plt.savefig("spectrogram.png", dpi=1000, bbox_inches="tight")
+plt.close()
