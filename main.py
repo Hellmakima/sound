@@ -1,4 +1,7 @@
 import struct
+import matplotlib.pyplot as plt
+import numpy as np
+
 
 f = open('drops.wav', 'rb')
 raw = f.read()
@@ -45,3 +48,20 @@ print(samples[:20])
 print(min(samples))
 print(max(samples))
 
+samples = struct.unpack(f"<{len(pcm)//2}h", pcm)
+
+plt.plot(samples)
+plt.title("drops.wav")
+plt.xlabel("Sample")
+plt.ylabel("Amplitude")
+plt.savefig("waveform.png", dpi=300, bbox_inches="tight")
+plt.close()
+
+freqs = np.fft.rfft(samples)
+mag = np.abs(freqs)
+
+plt.plot(mag)
+plt.xlabel("Frequency Bin")
+plt.ylabel("Magnitude")
+plt.savefig("fft.png", dpi=300, bbox_inches="tight")
+plt.close()
