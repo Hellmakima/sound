@@ -44,9 +44,7 @@ data_off = off + 8
 pcm = raw[data_off:data_off+chunk_size]
 
 samples = struct.unpack(f"<{len(pcm)//2}h", pcm)
-print(samples[:20])
-print(min(samples))
-print(max(samples))
+print(f"{samples[:20]} sample ranging from {min(samples)} to {max(samples)}")
 
 samples = struct.unpack(f"<{len(pcm)//2}h", pcm)
 
@@ -67,10 +65,19 @@ plt.savefig("fft.png", dpi=300, bbox_inches="tight")
 plt.close()
 
 # one third of the sample
-samples = samples[20000:len(samples)//3]
+# samples = samples[20000:len(samples)//3]
+# plt.specgram(samples, Fs=44100)
+# plt.xlabel("Time (s)")
+# plt.ylabel("Frequency (Hz)")
+# plt.colorbar(label="Intensity")
+# plt.savefig("spectrogram.png", dpi=1000, bbox_inches="tight")
+# plt.close()
+
+plt.figure(figsize=(12, 6))
 plt.specgram(samples, Fs=44100)
-plt.xlabel("Time (s)")
-plt.ylabel("Frequency (Hz)")
-plt.colorbar(label="Intensity")
-plt.savefig("spectrogram.png", dpi=1000, bbox_inches="tight")
+plt.axis("off")
+plt.subplots_adjust(left=0, right=1, top=1, bottom=0)
+plt.savefig("spectrogram_clean.png", dpi=1000, bbox_inches="tight", pad_inches=0)
 plt.close()
+
+
